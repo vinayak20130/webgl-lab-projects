@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+    <style>
+      canvas {
+        border: 1px solid rgba(0, 0, 0, 0.056);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="text-center">Move the Bus</h1>
+      <div class="row">
+        <div class="col-md-6 mx-auto">
+          <canvas id="myCanvas"></canvas>
+        </div>
+      </div>
+      <div class="text-center">
+        <button id="leftButton" class="btn btn-primary">Move Left</button>
+        <button id="rightButton" class="btn btn-primary">Move Right</button>
+      </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/[email protected]/dist/js/bootstrap.bundle.min.js" integrity="sha384-LtrjvnR4Twt/qOuYxE721u19sVFLVSA4hf/rRt6PrZTmiPltdZcI7q7PXQBYTKyf" crossorigin="anonymous"></script>
+
+<script>
+    var canvas = document.getElementById("myCanvas");
+    var ctx = canvas.getContext("2d");
+    var leftButton = document.getElementById("leftButton");
+    var rightButton = document.getElementById("rightButton");
+
+    var busX = 0; // starting x position of bus
+    var busY = canvas.height / 2; // y position of bus
+    var busWidth = 100; // width of bus
+    var busHeight = 50; // height of bus
+    var busColor = "red"; // color of bus
+    var wheelRadius = 10; // radius of wheels
+    var wheelColor = "black"; // color of wheels
+    var windshieldWidth = 40; // width of windshield
+    var windshieldHeight = 20; // height of windshield
+    var windshieldX = busX + (busWidth - windshieldWidth) / 2; // x position of windshield
+    var windshieldY = busY + 10; // y position of windshield
+    var step = 5; // how much to move the bus along x-axis
+
+    leftButton.addEventListener("click", moveLeft);
+    rightButton.addEventListener("click", moveRight);
+
+    function animate() {
+        // clear the canvas
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // draw the bus
+        ctx.fillStyle = busColor;
+        ctx.fillRect(busX, busY, busWidth, busHeight);
+
+        // draw the windshield
+        ctx.fillStyle = "white";
+        ctx.fillRect(windshieldX, windshieldY, windshieldWidth, windshieldHeight);
+
+        // draw the wheels
+        ctx.beginPath();
+        ctx.arc(busX + wheelRadius, busY +20+ busHeight - wheelRadius, wheelRadius, 0, 2 * Math.PI);
+        ctx.fillStyle = wheelColor;
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(busX + busWidth - wheelRadius, busY +20+ busHeight - wheelRadius, wheelRadius, 0, 2 * Math.PI);
+        ctx.fillStyle = wheelColor;
+        ctx.fill();
+        ctx.stroke();
+
+        // call animate again
+        requestAnimationFrame(animate);
+    }
+
+    function moveLeft() {
+        busX -= step;
+        windshieldX = busX + (busWidth - windshieldWidth) / 2;
+    }
+
+    function moveRight() {
+        busX += step;
+        windshieldX = busX + (busWidth - windshieldWidth) / 2;
+    }
+
+    animate();
+</script>
+
+
+    
+
+   
+    
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <canvas id="canvas"></canvas>
+    <canvas id="myCanvas"></canvas>
+
+<script>
+  var canvas = document.getElementById("myCanvas");
+  var ctx = canvas.getContext("2d");
+  var x = 300;
+  var y = 130;
+  canvas.width = 400;
+canvas.height = 200;
+  // Draw the first V
+  ctx.moveTo(x, y);
+  ctx.lineTo(x-35, y+45);
+  ctx.lineTo(x-100, y);
+  
+  // Draw the second V
+  ctx.moveTo(x+50, y);
+  ctx.lineTo(x+25, y+45);
+  ctx.lineTo(x+10, y);
+  
+  //for e
+  ctx.moveTo(x+40, y+20);
+  ctx.lineTo(x+40, y+45);
+  ctx.moveTo(x+40, y+20);
+  ctx.lineTo(x+65, y+20);
+  ctx.moveTo(x+40, y+33);
+  ctx.lineTo(x+65, y+33);
+  ctx.moveTo(x+40, y+45);
+  ctx.lineTo(x+65, y+45);
+  //
+  
+  ctx.stroke();
+</script>
+
+  </body>
+</html>
